@@ -1,1 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="color-scheme" content="dark">
+<title>Télécharger Lauri IPTV pour Android</title>
+<meta name="description" content="Téléchargez l’application Lauri IPTV (APK, 1,9 Mo) pour téléphone et box Android, puis installez-la en 3 étapes.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEXz42VeUCbXlx+gbhdRMxb18KAkGx3Xrld3dW+vkzCskFLc3NynpJTBbQD+5TmKakMAkF7mCn3tPqp662daybvERzwsKQYqnzM8/f1qSAp1WBSwaAMpKSpXRRTJewb2pg07NBTslwmMWQmzdQq4t7j7thWNYxOHh4dHKwVZWFlkZGXVmBP+5U2ziBfo5+j//Y4ZHCKqhiz+yCr42Ew2OkRvZjKXl5ioqKnPqC/ptir+xhtsWS+JbC2TeCfHx8f91S94lxeuAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAAxJJREFUeNqtlolyozgQhgX4THZmpZbEfYMBG9/37fd/q2nwZpKpkIpdO7hsyVX9tfrvbgkR+uRD/jcA5J/ngGRJvKcA23HYkxqY9k6c2/CAaHEI3wQ5E/5IlqzbXYYyYQ+mNbvZ6H5fPqAh1KHymhxj+5h8L/rUbs8IUdUk0yaTiYDvAHtWAePlIIik78tyry7OJ8X9EuArQshCsS1heUIURSGEZWeHVZd/AXir29jqrNdr3e105vN5x12v51QcZ13OGgGxXAZ8NBoaLaXFGANX19GQBeNuAbbGPwPF4FjyoWHoQNovgEDtl0eDBQ6DSYOGKCi5obtz3p3NyL//ueRldMFajkUDICPJdJcxuh+vxmP1nlUmI6dzaZ+asiSlZB2Mnqq35QCfeg3m+yrpFk2iwf+RVOaUloMgCCL77ibTuotWQ5YEgO8k9/zJKIri2r+w7SzRmuqQWfQdKGWG5oDWHnDNiRsAK0CDyPfvgPAgVGyl3BFNGKQZW9FcwxHmBGNfctsCdiSiqT8qZk+B0hQSLAjprpZqLOr+5kUrdnwZofi6bk2t0Wmdzi8vmhZblghrigF238X7CwcZ02utOj7VYODGE6LePt5ms9F5rxJx2rDfwMic4i7pma+52aOGeaUKWR0OxwnbkzGZtc8vsz7tkz79AJivaGhOaWoar1NGvZ+YrcnSJpd6W2Fv9X8u6Edga6bT69WkbGqaGJE3kLK8Xbz61CwPlKpH+VHD0DSG5pTt0PfQzKuqqC2A/iEeVID0qcC2FH8AI7o1aIqAjlMEJOY2kUImlpXJWKgOOL54B4zUqIYcD3q9nhZO4juxoEJzHMcSDjYijx3+qQ5Va7997z9fnksMIMSFcsa2O5em+ZYO8Q9VrozmveGOhvB2cLwBHIDq251BhyPK0nxHR2mP0l2a0/yabulv+z9CYgbGz7CELn6Ysa4mOp3PmfttLzFo6cAff4uC0DebUIGHAA4hyoG95Bh4+HmZzytU8qFqVhzgwTdQgdYcBH/8JsAxfPbM1YGLLBP8GQBFPJPWv3qb+QXCx7EhOMDbsQAAAABJRU5ErkJggg==">
+<style>
+:root{
+  --bg:#070707;
+  --ink:#f3f1ec;
+  --muted:#a29e94;
+  --line:#2b2823;
+  --panel:#12110f;
+  --gold:#ffd700;
+  --gold-deep:#ffb800;
+  --on-gold:#140f00;
+  --r-btn:16px;
+  --r-logo:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1rem/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding:28px 20px 40px;
+  padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+}
+.page{
+  width:100%;
+  max-width:30rem;
+  display:grid;
+  grid-gap:44px;
+  gap:44px;
+  align-content:start;
+}
 
+/* ── Accueil ─────────────────────────────── */
+.hero{text-align:center}
+.mark{
+  width:128px;height:128px;
+  margin:8px auto 22px;
+  border-radius:var(--r-logo);
+  overflow:hidden;
+  box-shadow:0 0 30px rgba(255,215,0,.45);
+  animation:glow 2.6s ease-in-out infinite;
+}
+.mark img{display:block;width:100%;height:100%}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 20px rgba(255,215,0,.3)}
+  50%{box-shadow:0 0 52px rgba(255,215,0,.8)}
+}
+h1{
+  font-size:2.6rem;
+  font-size:clamp(2.4rem,11vw,3.4rem);
+  line-height:1.02;
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+.lead{
+  max-width:22rem;
+  margin:12px auto 30px;
+  color:var(--muted);
+  font-size:1.0625rem;
+}
+
+/* ── Bouton de téléchargement ────────────── */
+.get{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:76px;
+  padding:14px 22px;
+  border-radius:var(--r-btn);
+  background:#ffd700;
+  background:linear-gradient(180deg,#ffe14d 0%,var(--gold) 45%,var(--gold-deep) 100%);
+  color:var(--on-gold);
+  text-decoration:none;
+  box-shadow:0 10px 36px -8px rgba(255,200,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s ease,filter .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.get:hover{filter:brightness(1.06)}
+.get:active{transform:translateY(1px) scale(.995)}
+.get svg{flex:none;width:30px;height:30px;margin-right:16px}
+.get .i-ok{display:none}
+.get[data-state="started"] .i-dl{display:none}
+.get[data-state="started"] .i-ok{display:block}
+.get-text{display:block;text-align:left;line-height:1.2}
+.get-label{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.get-meta{display:block;margin-top:3px;font-size:.875rem;font-weight:600;opacity:.75}
+
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.aux{margin-top:14px;color:var(--muted);font-size:.9375rem}
+.linklike{
+  appearance:none;-webkit-appearance:none;
+  background:none;border:0;
+  padding:10px 4px;
+  color:var(--gold);
+  font:inherit;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;
+  cursor:pointer;
+}
+.status{min-height:1.55em;margin-top:6px;color:var(--ink);font-size:.9375rem}
+.notice{
+  margin-top:16px;
+  padding:12px 14px;
+  text-align:left;
+  background:var(--panel);
+  border-left:3px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  font-size:.9375rem;
+}
+.notice[hidden]{display:none}
+
+/* ── Étapes (c’est bien une suite d’actions) ─ */
+.steps h2{
+  margin-bottom:22px;
+  font-size:1.375rem;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+ol{list-style:none;counter-reset:step}
+li{
+  position:relative;
+  padding:0 0 28px 56px;
+  counter-increment:step;
+}
+li:last-child{padding-bottom:0}
+li::before{
+  content:counter(step);
+  position:absolute;left:0;top:0;
+  width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  background:var(--bg);
+  color:var(--gold);
+  font-weight:800;
+}
+li::after{
+  content:"";
+  position:absolute;left:18px;top:46px;bottom:8px;
+  width:2px;
+  background:var(--line);
+}
+li:last-child::after{display:none}
+li[data-done]::before{content:"\2713";background:var(--gold);color:var(--on-gold)}
+li h3{
+  display:flex;align-items:center;
+  min-height:38px;
+  font-size:1.0625rem;
+  line-height:1.25;
+  font-weight:700;
+}
+li p{margin-top:2px;color:var(--muted)}
+li b{color:var(--ink);font-weight:600}
+.tip{
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.9375rem;
+}
+
+/* ── Aide ────────────────────────────────── */
+.help{
+  display:block;
+  margin-top:22px;
+  padding:14px 20px;
+  border:1.5px solid var(--gold);
+  border-radius:var(--r-btn);
+  color:var(--gold);
+  text-decoration:none;
+  line-height:1.3;
+  -webkit-tap-highlight-color:transparent;
+}
+.help:hover{background:rgba(255,215,0,.08)}
+.help strong{display:block;font-size:1.0625rem;font-weight:700}
+.help span{display:block;margin-top:2px;color:var(--muted);font-size:.9375rem}
+
+/* ── Écran large : accueil à gauche, étapes à droite ── */
+@media (min-width:56rem){
+  body{align-items:center}
+  .page{
+    max-width:62rem;
+    grid-template-columns:minmax(0,1fr) minmax(0,26rem);
+    grid-gap:88px;
+    gap:88px;
+    align-items:center;
+  }
+  .hero{text-align:left}
+  .mark{margin-left:0}
+  .lead{margin-left:0}
+  .get,.notice{max-width:26rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mark{animation:none}
+  .get{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="hero">
+    <div class="mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAMAAADQmBKKAAABgFBMVEVpZVPMu5fsySvi3NWlaCOnn2TUm1d7cjWfnp8YGiE/REpHLSB9foCJc2CAf4C/v8DJVwvknSXc1JABAAD7+/sYFhIpGQW0aALJdwPqmAjVhgf6txbzpw8yJQz8yCs4Nzb95VEoJyZONgj91DTo6OhGRkb72Un9+o9IKAP+9XJsSAnY19iNVwW1dQpXVleQZQ7WkxDxuCz+xRrkiwRzVhH96mf++61nZ2jRpi/Ix8hWRBCJRwG1hRZtOQSHhoaoWgGzlzH9/NB2dnePeC23t7eWlpZzZSzwyE06NBbPmCmVdBfCawG1pk+mpqerl0goCwBDOzDx2GloWCpRRieqhyjppymGayjSoRuXhDPQtlBKGwB8Yxjnu0r56JH0565YVCvOp0j22I3+8le5ojXHiiTVtjaog0nPuHDryXJbURmINgGHdUySjUuoSgLZw0/x2K3/4zk+P0BkKgBvZ0OKaUqhczOsiW28kRyxpZHRrGvVxnDXxpPe3eDieAfmyoxcX2F7DL78AAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAAA+tSURBVHja7ZyHW+vItcDv1uS9JK9E1khWsyy5yLKE3DEuYGOwMfVSlw63b9/NtmQ3b5N//Z0zkmwZDHhtXyD57mE/rCsLz485Z06bYZ8wj0yevAN6B/QOiGHIzhc/GI8IqNUpNUPNLx4NUEFVk8lSs7n7WIDKklJMJZPJN48EyAgLYSWhqmqHfRxAVniBD0tiVpQeyQyZ2eoCxwuCYD0SIPaVwKEskMdi1LJgCWHBskYBYu8DyBuoLu3c9dTK0fkHf7q/0GHrrTuos8Vks7lzb0BEUjdvfUALSwk1tX5/wdUQ1TfR24B4DvyDfY/R3lTU7cgtQLAceV6+z/TD1vXiTR8gvwgbFm9r95sPZXRdHR72f6fkzAdI0GRJyQ0z7d2yntOYBwBiTFER9csr/o89VHLimDwTp7CWmBNzrwYs9+JUEcfmmTyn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" width="128" height="128" alt="Logo Lauri IPTV"></div>
+    <h1>Lauri IPTV</h1>
+    <p class="lead">Votre TV en direct, sur téléphone et box Android.</p>
+
+    <a class="get" id="get" href="https://github.com/rcharda/myboxtv/releases/download/v1.0/lauri-iptv.apk" download="lauri-iptv.apk" rel="noopener">
+      <svg class="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+      <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <span class="get-text">
+        <span class="get-label" id="get-label">Télécharger l’application</span>
+        <span class="get-meta" id="get-meta">Android&nbsp;· fichier APK · 1,9&nbsp;Mo</span>
+      </span>
+    </a>
+
+    <p class="aux">Téléchargement direct, sans inscription. <button type="button" class="linklike" id="copy">Copier le lien</button></p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">Installer en 3 étapes</h2>
+    <ol>
+      <li id="step1">
+        <h3>Télécharger le fichier</h3>
+        <p>Touchez le bouton doré. Si le navigateur signale un fichier dangereux, choisissez «&nbsp;Conserver&nbsp;» ou «&nbsp;Télécharger quand même&nbsp;».</p>
+      </li>
+      <li>
+        <h3>Autoriser l’installation</h3>
+        <p>Ouvrez <b>lauri-iptv.apk</b>. Android demande une autorisation&nbsp;: touchez «&nbsp;Paramètres&nbsp;», puis activez «&nbsp;Autoriser depuis cette source&nbsp;».</p>
+      </li>
+      <li>
+        <h3>Installer et se connecter</h3>
+        <p>Revenez en arrière et touchez «&nbsp;Installer&nbsp;» (si Play Protect hésite&nbsp;: «&nbsp;Installer quand même&nbsp;»). Ouvrez Lauri IPTV et entrez l’ID que Lauri IPTV vous a envoyé.</p>
+      </li>
+    </ol>
+    <p class="tip">Sur une box Android, ouvrez cette page dans le navigateur de la box, ou copiez le fichier avec une clé USB.</p>
+    <a class="help" href="https://wa.me/2290157518872?text=Bonjour%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20pour%20installer%20Lauri%20IPTV." rel="noopener">
+      <strong>Un souci&nbsp;? Écrire sur WhatsApp</strong>
+      <span>+229 01 57 51 88 72</span>
+    </a>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var get    = document.getElementById("get");
+  var label  = document.getElementById("get-label");
+  var meta   = document.getElementById("get-meta");
+  var status = document.getElementById("status");
+  var notice = document.getElementById("notice");
+  var copy   = document.getElementById("copy");
+  var step1  = document.getElementById("step1");
+  var url    = get.href;
+
+  /* Avertit si l’appareil ne peut pas installer un APK */
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (ios) {
+    notice.textContent = "Cet APK s’installe uniquement sur Android. Sur iPhone, écrivez-nous sur WhatsApp\u00a0: nous vous aiderons.";
+    notice.hidden = false;
+  } else if (!android) {
+    notice.textContent = "Ce fichier s’installe sur un appareil Android. Ouvrez cette page depuis votre téléphone ou votre box Android.";
+    notice.hidden = false;
+  }
+
+  /* Le clic lance le téléchargement (lien natif) ; la page confirme et pointe l’étape suivante */
+  get.addEventListener("click", function () {
+    get.setAttribute("data-state", "started");
+    label.textContent = "Téléchargement lancé";
+    meta.textContent = "Rien ne démarre\u00a0? Touchez pour relancer";
+    step1.setAttribute("data-done", "");
+    status.textContent = "Ouvrez le fichier depuis la notification ou le dossier Téléchargements, puis suivez l’étape\u00a02.";
+  });
+
+  /* Copie du lien direct (utile pour envoyer le lien ou le saisir sur une box) */
+  function copied() { status.textContent = "Lien copié."; }
+  function manual() { window.prompt("Copiez ce lien\u00a0:", url); }
+  copy.addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(copied, manual);
+      return;
+    }
+    try {
+      var t = document.createElement("textarea");
+      t.value = url;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(t);
+      if (ok) { copied(); } else { manual(); }
+    } catch (e) {
+      manual();
+    }
+  });
+})();
+</script>
+</body>
+</html>
