@@ -66,6 +66,17 @@ tr:hover{background:#242424}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;border:1px solid #444;color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;z-index:99;display:none;max-width:92vw}
 .act{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:32px}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap}
+
+/* ── Xtream / M3U ── */
+.xs-res{display:none;background:#0d0d0d;border:1px solid var(--green);border-radius:10px;padding:14px;font-size:13px;line-height:1.9;margin-bottom:16px}
+.xs-res code,.xs-row code{background:#111;border:1px solid #2a2a2a;border-radius:5px;padding:1px 6px;font-size:12px;color:#8be9a8;word-break:break-all}
+.xs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.xs-row:last-child{border-bottom:0}
+.xs-row .act{font-size:12px}
+td.ac{min-width:0}
+.xs-cell{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.xs-cred{font-size:11px;word-break:break-all}
+.xs-cred code{font-size:11px}
 @media(max-width:900px){#app{padding:14px}}
 @media(max-width:700px){
 body{padding-bottom:env(safe-area-inset-bottom)}
@@ -91,6 +102,8 @@ td::before{content:attr(data-label);color:#888;font-size:12px;flex:none;text-ali
 td[colspan]{display:block;text-align:center}td[colspan]::before{content:none}
 td[data-label="ID"]{font-size:17px}
 td[data-label="Message"]{align-items:flex-start;word-break:break-word}
+td[data-label="Xtream / M3U"]{align-items:flex-start}
+.xs-cell{justify-content:flex-end;flex:1}
 td.ac{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
 td.ac::before{content:none}
 td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
@@ -128,6 +141,7 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
   <div class="tabs">
     <button class="tab active" onclick="showTab('clients',this)"><i class="fas fa-users"></i> MES CLIENTS</button>
     <button class="tab" onclick="showTab('tarifs',this)"><i class="fas fa-tags"></i> MES ABONNEMENTS</button>
+    <button class="tab" id="tab-xtream" onclick="showTab('xtream',this);xsLoadList()"><i class="fas fa-satellite-dish"></i> XTREAM / M3U</button>
     <button class="tab" onclick="showTab('profil',this)"><i class="fas fa-id-card"></i> MON PROFIL</button>
   </div>
 
@@ -162,8 +176,8 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
       <button class="btn-grey" onclick="loadClients()"><i class="fas fa-rotate"></i> Actualiser</button>
     </div>
     <div style="overflow-x:auto">
-      <table><thead><tr><th>ID</th><th>État</th><th>Reste</th><th>Écrans</th><th>Appareils</th><th>Message</th><th>Actions</th></tr></thead>
-      <tbody id="clients-body"><tr><td colspan="7" style="text-align:center;color:#666;padding:24px">Chargement…</td></tr></tbody></table>
+      <table><thead><tr><th>ID</th><th>État</th><th>Reste</th><th>Écrans</th><th>Appareils</th><th>Message</th><th>Xtream / M3U</th><th>Actions</th></tr></thead>
+      <tbody id="clients-body"><tr><td colspan="8" style="text-align:center;color:#666;padding:24px">Chargement…</td></tr></tbody></table>
     </div>
   </div>
 
@@ -176,6 +190,39 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
     </div>
     <div class="hint" style="margin:0 0 12px">Ce sont les offres que vos clients voient dans votre appli. Sans aucun tarif ici, ils verraient ceux de l'appli principale.</div>
     <div id="tarifs-grid" class="cards"></div>
+  </div>
+
+
+  <!-- ── XTREAM / M3U ── -->
+  <div id="sec-xtream" class="section">
+    <div class="box">
+      <h3><i class="fas fa-satellite-dish"></i> Identifiants Xtream + lien M3U pour un client</h3>
+      <div class="hint" style="margin:0 0 12px">Génère un identifiant, un mot de passe Xtream <b>et le lien M3U</b> pour l'un de vos clients. Il les saisit dans une appli IPTV (TiviMate, IPTV Smarters, GSE Smart IPTV…) avec l'adresse du serveur. La durée, le nombre d'écrans et le blocage de ce client s'appliquent automatiquement.</div>
+      <div class="row">
+        <input id="xs-cle" list="xs-clients" placeholder="ID du client (BOX-XXXXXX)" style="width:230px;text-transform:uppercase">
+        <datalist id="xs-clients"></datalist>
+        <button onclick="xsGenerate($('xs-cle').value)"><i class="fas fa-key"></i> GÉNÉRER / RÉGÉNÉRER</button>
+      </div>
+      <div class="hint">Régénérer remplace les anciens identifiants : l'ancien lien M3U cesse de fonctionner.</div>
+    </div>
+
+    <div id="xs-result" class="xs-res">
+      <div>Client : <b id="xs-who"></b></div>
+      <div>Serveur : <code id="xs-server"></code></div>
+      <div>Utilisateur : <code id="xs-user"></code></div>
+      <div>Mot de passe : <code id="xs-pass"></code></div>
+      <div style="word-break:break-all">Lien M3U : <code id="xs-m3u"></code></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-green" onclick="xsWhatsApp($('xs-user').textContent,$('xs-pass').textContent)"><i class="fab fa-whatsapp"></i> Envoyer par WhatsApp</button>
+        <button onclick="xsClip(xsMessage($('xs-user').textContent,$('xs-pass').textContent),'📋 Message client copié')"><i class="fas fa-copy"></i> Copier tout</button>
+        <button class="btn-blue" onclick="xsClip(xsM3U($('xs-user').textContent,$('xs-pass').textContent),'📋 Lien M3U copié')"><i class="fas fa-link"></i> Copier le lien M3U</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3><i class="fas fa-list"></i> Mes clients avec accès Xtream</h3>
+      <div id="xs-list" class="hint" style="margin:0">Chargement…</div>
+    </div>
   </div>
 
   <!-- ── PROFIL ── -->
@@ -348,7 +395,13 @@ function showTab(n, btn) {
 // ═══════════ CLIENTS ═══════════
 async function loadClients() {
   try {
-    CLIENTS = await sbAll('utilisateurs?select=cle,duree,date_activation,max_ecrans,appareils,appareils_iptv,message,bloque,raison_blocage&reseller_id=eq.' + enc(RID) + '&order=date_activation.desc.nullslast');
+    const base = 'cle,duree,date_activation,max_ecrans,appareils,appareils_iptv,message,bloque,raison_blocage';
+    const tail = '&reseller_id=eq.' + enc(RID) + '&order=date_activation.desc.nullslast';
+    try { CLIENTS = await sbAll('utilisateurs?select=' + base + ',xtream_user,xtream_pass' + tail); }
+    catch (e) { // colonnes Xtream absentes : le tableau reste utilisable sans elles
+      if (!xsNoCol(e)) throw e;
+      CLIENTS = await sbAll('utilisateurs?select=' + base + tail);
+    }
     renderClients();
   } catch (e) { toast('⚠️ Clients : ' + e.message, 'orange'); }
 }
@@ -361,22 +414,39 @@ function renderClients() {
   $('s-blk').textContent = all.filter(u => u._s === 'blk').length;
   const list = all.filter(u => (!f || u._s === f) && (!q || (u.cle || '').toLowerCase().includes(q) || (u.message || '').toLowerCase().includes(q)));
   const body = $('clients-body');
-  if (!list.length) { body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#666;padding:26px">Aucun client</td></tr>'; return; }
+  if (!list.length) { body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#666;padding:26px">Aucun client</td></tr>'; return; }
   body.innerHTML = list.slice(0, 600).map(u => {
     const k = esc(u.cle), kj = JSON.stringify(u.cle).replace(/"/g, '&quot;');
     const pill = u._s === 'blk' ? '<span class="pill p-blk">Bloqué</span>' : u._s === 'exp' ? '<span class="pill p-exp">Expiré</span>' : '<span class="pill p-ok">Actif</span>';
     const reste = u.duree === 'VIE' ? 'À vie' : u._d + ' j';
     return '<tr><td data-label="ID" style="font-family:monospace;font-weight:700;color:var(--gold)">' + k + '</td><td data-label="État">' + pill + '</td><td data-label="Reste">' + reste + '</td>' +
       '<td data-label="Écrans">' + esc(u.max_ecrans) + '</td><td data-label="Appareils">' + nbDev(u) + '</td><td data-label="Message" style="color:#999;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(u.message) + '</td>' +
+      xsCell(u, kj) +
       '<td class="ac" style="white-space:nowrap">' +
       '<button class="act btn-green" title="Envoyer l\'accès par WhatsApp" onclick="shareClient(' + kj + ')"><i class="fab fa-whatsapp"></i></button>' +
       '<button class="act" style="background:#28a745" title="Prolonger" onclick="extend(' + kj + ')"><i class="fas fa-calendar-plus"></i></button>' +
       '<button class="act btn-blue" title="Modifier" onclick="editClient(' + kj + ')"><i class="fas fa-pen"></i></button>' +
-      '<button class="act" title="Réinitialiser les appareils" onclick="resetDevices(' + kj + ')"><i class="fas fa-mobile-screen"></i></button>' +
+      '<button class="act" title="Réinitialiser les appareils" onclick="resetDevices(' + kj + ')"><i class="fas fa-mobile-alt"></i></button>' +
       (u._s === 'blk' ? '<button class="act" style="background:#2ecc71;color:#111" title="Débloquer" onclick="unblock(' + kj + ')"><i class="fas fa-lock-open"></i></button>'
                       : '<button class="act" style="background:#e67e22" title="Bloquer" onclick="block(' + kj + ')"><i class="fas fa-ban"></i></button>') +
       '<button class="act btn-red" title="Supprimer" onclick="delClient(' + kj + ')"><i class="fas fa-trash"></i></button></td></tr>';
-  }).join('') + (list.length > 600 ? '<tr><td colspan="7" style="text-align:center;color:#777;padding:12px">' + (list.length - 600) + ' autres — utilisez la recherche</td></tr>' : '');
+  }).join('') + (list.length > 600 ? '<tr><td colspan="8" style="text-align:center;color:#777;padding:12px">' + (list.length - 600) + ' autres — utilisez la recherche</td></tr>' : '');
+}
+function xsCell(u, kj) {
+  const has = !!(u.xtream_user && u.xtream_pass);
+  const gen = '<button class="act" style="background:#8e44ad" title="' + (has ? 'Régénérer les identifiants (les anciens cessent de fonctionner)' : 'Générer les identifiants Xtream + lien M3U') + '" onclick="xsGenerate(' + kj + ',\'inline\')"><i class="fas ' + (has ? 'fa-rotate' : 'fa-key') + '"></i></button>';
+  if (!has) return '<td data-label="Xtream / M3U"><div class="xs-cell">' + gen + '<span style="color:#666;font-size:11px">—</span></div></td>';
+  return '<td data-label="Xtream / M3U"><div class="xs-cell">' + gen +
+    '<span class="xs-cred"><code>' + esc(u.xtream_user) + '</code> / <code>' + esc(u.xtream_pass) + '</code></span>' +
+    '<button class="act btn-blue" title="Copier le lien M3U" onclick="xsCli(' + kj + ',\'m3u\')"><i class="fas fa-link"></i></button>' +
+    '<button class="act" title="Copier le message client (serveur, identifiants, M3U)" onclick="xsCli(' + kj + ',\'copy\')"><i class="fas fa-copy"></i></button>' +
+    '<button class="act btn-green" title="Envoyer par WhatsApp" onclick="xsCli(' + kj + ',\'wa\')"><i class="fab fa-whatsapp"></i></button></div></td>';
+}
+function xsCli(cle, what) {
+  const r = CLIENTS.find(c => c.cle === cle); if (!r || !r.xtream_user) return;
+  if (what === 'wa') return xsWhatsApp(r.xtream_user, r.xtream_pass);
+  if (what === 'copy') return xsClip(xsMessage(r.xtream_user, r.xtream_pass), '📋 Message client copié');
+  return xsClip(xsM3U(r.xtream_user, r.xtream_pass), '📋 Lien M3U copié');
 }
 function genKey() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = ''; for (let i = 0; i < 6; i++) r += c[Math.floor(Math.random() * c.length)]; return 'BOX-' + r; }
 
@@ -560,6 +630,96 @@ async function changePassword() {
   if (a === DEFAULT_PASS) { toast('⚠️ Choisissez un autre mot de passe que celui par défaut', 'orange'); return; }
   if (a !== b) { toast('⚠️ Les deux mots de passe diffèrent', 'orange'); return; }
   try { await sb('PATCH', 'resellers?reseller_id=eq.' + enc(RID), { admin_password: a }); R.admin_password = a; $('pw1').value = $('pw2').value = ''; $('pw-warn').style.display = 'none'; toast('✅ Mot de passe changé', 'var(--green)'); }
+  catch (e) { toast('❌ ' + e.message, 'red'); }
+}
+
+// ═══════════ XTREAM / M3U (identifiants pour MES clients) ═══════════
+// Serveur Xtream = Edge Function Supabase « xtream » derrière le proxy Cloudflare (même serveur que l'administrateur).
+const XTREAM_SERVER_URL = 'https://getbox.pages.dev/xtream';
+let XS_ROWS = [];
+
+function xsM3U(u, p) { return XTREAM_SERVER_URL + '/get.php?username=' + enc(u) + '&password=' + enc(p) + '&type=m3u_plus&output=ts'; }
+function xsMessage(u, p) {
+  return '📺 Accès ' + (R.name || 'IPTV') +
+    '\n\nIdentifiants Xtream (TiviMate, IPTV Smarters…) :' +
+    '\nServeur : ' + XTREAM_SERVER_URL + '\nUtilisateur : ' + u + '\nMot de passe : ' + p +
+    '\n\nLien M3U : ' + xsM3U(u, p) +
+    (R.phone ? '\n\nSupport : +' + String(R.phone).replace(/\D/g, '') : '');
+}
+function xsClip(txt, msg) {
+  const done = () => toast(msg || '📋 Copié', 'var(--green)');
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb); else fb();
+}
+function xsWhatsApp(u, p) { window.open('https://wa.me/?text=' + enc(xsMessage(u, p)), '_blank'); }
+function xsToken(n) { // aléatoire cryptographique
+  const c = 'abcdefghijkmnpqrstuvwxyz23456789', a = new Uint32Array(n); crypto.getRandomValues(a);
+  return Array.from(a, v => c[v % c.length]).join('');
+}
+function xsExpiry(r) {
+  if (String(r.duree).toUpperCase() === 'VIE') return 'à vie';
+  const d = parseInt(r.duree, 10); if (!d) return '';
+  if (!r.date_activation) return 'démarre à la 1re utilisation';
+  const e = new Date(r.date_activation + 'T00:00:00Z'); e.setUTCDate(e.getUTCDate() + d);
+  return (Math.ceil((e - Date.now()) / 86400000) < 0 ? 'expiré le ' : 'expire le ') + e.toLocaleDateString('fr-FR');
+}
+const xsNoCol = e => /xtream_user|xtream_pass|column|42703|PGRST204/i.test(String(e && e.message));
+const XS_SQL_HINT = 'Colonnes xtream_user / xtream_pass introuvables : demandez à l\'administrateur d\'exécuter le SQL Xtream dans Supabase.';
+
+async function xsGenerate(cle, fromRow) {
+  cle = String(cle || '').trim().toUpperCase();
+  if (!cle) { toast('⚠️ Indiquez l\'ID du client', 'orange'); return; }
+  try {
+    // le client doit appartenir à CE revendeur
+    const own = await sb('GET', 'utilisateurs?select=cle&' + mine(cle) + '&limit=1');
+    if (!own || !own.length) { toast('❌ Client introuvable parmi vos clients', 'red'); return; }
+    const prev = CLIENTS.find(c => c.cle === cle);
+    const hadCreds = !!(prev && prev.xtream_user);
+    if (fromRow === 'inline') { if (hadCreds && !confirm('Régénérer les identifiants Xtream de ' + cle + ' ?\nLes anciens identifiants et l\'ancien lien M3U cesseront de fonctionner.')) return; }
+    else if (fromRow && !confirm('Générer (ou régénérer) les identifiants Xtream de ' + cle + ' ?\nLes anciens identifiants éventuels cesseront de fonctionner.')) return;
+    let u, p, ok = false;
+    for (let i = 0; i < 4 && !ok; i++) { // l'identifiant doit être unique : on retente en cas de collision
+      u = 'u' + xsToken(6); p = xsToken(10);
+      try { await sb('PATCH', 'utilisateurs?' + mine(cle), { xtream_user: u, xtream_pass: p }, { Prefer: 'return=minimal' }); ok = true; }
+      catch (e) { if (!/23505|duplicate|unique/i.test(e.message)) throw e; }
+    }
+    if (!ok) { toast('❌ Impossible de générer un identifiant libre, réessayez', 'red'); return; }
+    if (fromRow === 'inline') { // génération directe depuis l'onglet clients : on met à jour la ligne et on copie le message prêt à envoyer
+      if (prev) { prev.xtream_user = u; prev.xtream_pass = p; }
+      renderClients();
+      xsClip(xsMessage(u, p), '✅ Identifiants générés pour ' + cle + ' — message client copié');
+      xsLoadList();
+      return;
+    }
+    if (fromRow) showTab('xtream', $('tab-xtream'));
+    $('xs-cle').value = cle; $('xs-who').textContent = cle; $('xs-server').textContent = XTREAM_SERVER_URL;
+    $('xs-user').textContent = u; $('xs-pass').textContent = p; $('xs-m3u').textContent = xsM3U(u, p);
+    $('xs-result').style.display = 'block'; $('xs-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    toast('✅ Identifiants Xtream générés pour ' + cle, 'var(--green)');
+    xsLoadList();
+  } catch (e) { toast('❌ ' + (xsNoCol(e) ? XS_SQL_HINT : e.message), 'red'); }
+}
+async function xsLoadList() {
+  const el = $('xs-list');
+  $('xs-clients').innerHTML = CLIENTS.map(c => '<option value="' + esc(c.cle) + '">').join('');
+  try {
+    XS_ROWS = await sb('GET', 'utilisateurs?select=cle,xtream_user,xtream_pass,bloque,duree,date_activation&xtream_user=not.is.null&reseller_id=eq.' + enc(RID) + '&order=cle');
+    if (!XS_ROWS.length) { el.textContent = 'Aucun accès Xtream généré pour l\'instant.'; return; }
+    el.innerHTML = XS_ROWS.map((r, i) => '<div class="xs-row"><span><b style="color:var(--gold)">' + esc(r.cle) + '</b> — <code>' + esc(r.xtream_user) + '</code> / <code>' + esc(r.xtream_pass) + '</code> ' +
+      '<span style="color:#777;font-size:11px">' + esc(xsExpiry(r)) + '</span>' + (r.bloque ? ' <span class="pill p-blk">bloqué</span>' : '') + '</span>' +
+      '<span><button class="act btn-green" title="Envoyer par WhatsApp" onclick="xsRow(' + i + ',\'wa\')"><i class="fab fa-whatsapp"></i></button>' +
+      '<button class="act" title="Copier le message" onclick="xsRow(' + i + ',\'copy\')"><i class="fas fa-copy"></i></button>' +
+      '<button class="act btn-blue" title="Copier le lien M3U" onclick="xsRow(' + i + ',\'m3u\')"><i class="fas fa-link"></i></button>' +
+      '<button class="act btn-red" title="Révoquer l\'accès" onclick="xsRow(' + i + ',\'rev\')"><i class="fas fa-ban"></i></button></span></div>').join('');
+  } catch (e) { el.innerHTML = '<span style="color:orange">' + esc(xsNoCol(e) ? XS_SQL_HINT : e.message) + '</span>'; }
+}
+async function xsRow(i, what) {
+  const r = XS_ROWS[i]; if (!r) return;
+  if (what === 'wa') return xsWhatsApp(r.xtream_user, r.xtream_pass);
+  if (what === 'copy') return xsClip(xsMessage(r.xtream_user, r.xtream_pass), '📋 Message client copié');
+  if (what === 'm3u') return xsClip(xsM3U(r.xtream_user, r.xtream_pass), '📋 Lien M3U copié');
+  if (!confirm('Révoquer l\'accès Xtream de « ' + r.cle + ' » ?\nSon lien M3U cessera de fonctionner (son ID de l\'appli reste valable).')) return;
+  try { await sb('PATCH', 'utilisateurs?' + mine(r.cle), { xtream_user: null, xtream_pass: null }, { Prefer: 'return=minimal' }); toast('🗑 Accès révoqué', 'orange'); xsLoadList(); }
   catch (e) { toast('❌ ' + e.message, 'red'); }
 }
 </script>
