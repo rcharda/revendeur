@@ -199,8 +199,8 @@ td code,.res code{font-size:14px;color:#fff;background:#0b1327;border-radius:5px
 
     <div id="xs-result" class="res">
       <div>Client <b id="xs-who"></b></div>
-      <div>Lien M3U court (à taper sur la TV) :</div><div class="big" id="xs-short"></div>
-      <div>Ou connexion Xtream — Serveur <code id="xs-server"></code> Utilisateur <code id="xs-user"></code> Mot de passe <code id="xs-pass"></code></div>
+      <div><b>1 seul lien M3U</b> (à coller dans l'appli) :</div><div class="big" id="xs-short"></div>
+      <div style="margin-top:6px"><b>1 seule connexion Xtream</b> — Serveur <code id="xs-server"></code> Utilisateur <code id="xs-user"></code> Mot de passe <code id="xs-pass"></code></div>
       <div class="row">
         <button class="btn-green" onclick="xsWhatsApp($('xs-user').textContent,$('xs-pass').textContent)"><i class="fab fa-whatsapp"></i> WhatsApp</button>
         <button onclick="xsClip(xsMessage($('xs-user').textContent,$('xs-pass').textContent),'📋 Message copié')"><i class="fas fa-copy"></i> Copier tout</button>
@@ -518,8 +518,7 @@ function openActs(k) {
   const u = CLIENTS.find(x => x.cle === k); if (!u) return;
   const has = !!(u.xtream_user && u.xtream_pass), a = [];
   if (has) {
-    a.push(['fa-link', 'Copier le lien court', () => xsClip(xsShort(u.xtream_user, u.xtream_pass), '📋 Lien court copié')]);
-    a.push(['fa-link', 'Copier le lien M3U long', () => xsClip(xsM3U(u.xtream_user, u.xtream_pass), '📋 Lien M3U copié')]);
+    a.push(['fa-link', 'Copier le lien M3U', () => xsClip(xsShort(u.xtream_user, u.xtream_pass), '📋 Lien M3U copié')]);
     a.push(['fa-eye', 'Afficher les accès en grand', () => xsShow(k, u.xtream_user, u.xtream_pass)]);
     a.push(['fa-paper-plane', 'Envoyer M3U/Xtream par WhatsApp', () => xsWhatsApp(u.xtream_user, u.xtream_pass)]);
   }
@@ -728,16 +727,19 @@ async function changePassword() {
 
 // ═══════════ XTREAM / M3U (identifiants pour MES clients) ═══════════
 // Serveur Xtream = Edge Function Supabase « xtream » derrière le proxy Cloudflare (même serveur que l'administrateur).
-const XTREAM_SERVER_URL = 'https://getbox.pages.dev/xtream';
+// Serveur à la RACINE du domaine (port 443) : compatible avec toutes les applis Xtream. /xtream reste actif pour les anciens liens.
+const XS_HOST = 'getbox.pages.dev', XS_PORT = '443';
+const XTREAM_SERVER_URL = 'https://' + XS_HOST;
 const SHORT_BASE = 'https://getbox.pages.dev/m';   // nécessite functions/m/[[path]].js
 
-function xsM3U(u, p) { return XTREAM_SERVER_URL + '/get.php?username=' + enc(u) + '&password=' + enc(p) + '&type=m3u_plus&output=ts'; }
-function xsShort(u, p) { return SHORT_BASE + '/' + enc(u) + '/' + enc(p); }
+function xsShort(u, p) { return SHORT_BASE + '/' + enc(u) + '/' + enc(p) + '.m3u'; }   // lien court : finit par .m3u
 function xsMessage(u, p) {
   return '📺 Accès ' + (R.name || 'IPTV') +
-    '\n\nLien M3U court : ' + xsShort(u, p) +
-    '\n\nOu connexion Xtream :' +
-    '\nServeur : ' + XTREAM_SERVER_URL + '\nUtilisateur : ' + u + '\nMot de passe : ' + p +
+    '\n\n▶ LIEN M3U (à coller dans votre appli IPTV) :\n' + xsShort(u, p) +
+    '\n\n▶ CONNEXION XTREAM (TiviMate, IPTV Smarters, XCIPTV…) :' +
+    '\nServeur : ' + XTREAM_SERVER_URL +
+    '\nUtilisateur : ' + u +
+    '\nMot de passe : ' + p +
     (R.phone ? '\n\nSupport : +' + String(R.phone).replace(/\D/g, '') : '');
 }
 function xsClip(txt, msg) {
@@ -753,7 +755,7 @@ function xsDigits(n) { // chiffres aléatoires : faciles à taper à la téléco
 const xsNoCol = e => /xtream_user|xtream_pass|column|42703|PGRST204/i.test(String(e && e.message));
 const XS_SQL_HINT = 'Colonnes xtream_user / xtream_pass introuvables : demandez à l\'administrateur d\'exécuter le SQL Xtream dans Supabase.';
 function xsShow(cle, u, p) {
-  $('xs-who').textContent = cle; $('xs-server').textContent = XTREAM_SERVER_URL.replace('https://', '');
+  $('xs-who').textContent = cle; $('xs-server').textContent = XTREAM_SERVER_URL;
   $('xs-user').textContent = u; $('xs-pass').textContent = p; $('xs-short').textContent = xsShort(u, p).replace('https://', '');
   $('xs-result').style.display = 'block'; $('xs-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
