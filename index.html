@@ -6,7 +6,7 @@
 <title>Espace revendeur</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 <style>
-:root{--gold:#FFD700;--bg:#121212;--card:#1e1e1e;--line:#2a2a2a;--blue:#00bfff;--green:#2ecc71;--red:#ff6b6b;}
+:root{--gold:#7db4ff;--bg:#060d1f;--card:#0f1830;--line:#1f2b4a;--blue:#3b82f6;--green:#2ecc71;--red:#ff6b6b;--side:#0c1429;}
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:#eee;margin:0}
 input,select,textarea{padding:10px;border-radius:6px;border:1px solid #444;background:#222;color:#fff;font-size:13px;font-family:inherit}
@@ -109,6 +109,52 @@ td.ac::before{content:none}
 td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
 }
 @media(max-width:380px){td.ac{grid-template-columns:repeat(3,1fr)}}
+
+/* ───── Panneau ───── */
+input,select,textarea{background:#0b1327;border-color:#2a3758}
+button{background:var(--blue);color:#fff}
+.btn-grey{background:#25304d;color:#dbe4ff}
+.login-box{background:var(--card)}
+#app{max-width:none;margin:0;padding:0;min-height:100vh}
+#app.on{display:flex!important}
+#side{width:240px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+#side .brand{padding:0 6px 14px;border-bottom:1px solid var(--line)}
+#side .brand h1{font-size:15px;color:#fff}
+.grp{font-size:10px;letter-spacing:1px;color:#66739a;margin:16px 8px 6px;text-transform:uppercase}
+#side .tab{display:flex;align-items:center;gap:10px;width:100%;background:none;color:#c3cdea;text-align:left;font-weight:500;padding:10px;margin:1px 0}
+#side .tab i{width:18px;text-align:center}
+#side .tab.active{background:#16264a;color:#7db4ff;box-shadow:inset 3px 0 0 var(--blue)}
+#main{flex:1;min-width:0;padding:0 18px 30px}
+#top{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+#top h2{margin:0;font-size:17px;flex:1}
+#burger{display:none}
+.count{background:#cfe8ff;color:#0b3b66;border-radius:6px;padding:6px 12px;font-weight:700;font-size:13px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tablewrap table{min-width:900px;border-radius:0}
+th{background:#182341}tr:hover{background:#142042}
+td{white-space:nowrap}
+td code,.res code{font-size:14px;color:#fff;background:#0b1327;border-radius:5px;padding:2px 6px}
+.p-ok{background:#e8ecf7;color:#18233f}
+.gear{background:none;padding:6px 10px;color:#c3cdea;font-size:15px}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px;color:#aab6d8}
+.pager button{padding:8px 12px}
+.res{display:none;background:#081122;border:1px solid var(--green);border-radius:10px;padding:14px;line-height:2.1;margin-bottom:16px;position:relative}
+.res .big{font-size:20px;font-weight:800;word-break:break-all;color:#8be9a8;user-select:all}
+.actions button{display:block;width:100%;margin:6px 0;text-align:left}
+.actions button i{width:22px}
+#shade{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:29}
+@media(max-width:900px){
+  #side{position:fixed;z-index:30;left:-260px;transition:left .2s}
+  #app.menu #side{left:0}#app.menu #shade{display:block}
+  #burger{display:inline-block}
+  #main{padding:0 12px 24px}
+  table,tbody,tr,td{display:revert;width:auto}
+  .tablewrap table{display:table;width:100%;background:var(--card)}
+  thead{display:table-header-group}
+  tr{margin:0;padding:0;border:0}
+  td{display:table-cell;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+  td::before{content:none}
+}
 </style>
 </head>
 <body>
@@ -125,63 +171,91 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
   </div>
 </div>
 
-<!-- ═════ APPLICATION ═════ -->
 <div id="app">
-  <div class="header">
-    <div class="brand">
-      <img id="h-logo" alt="" style="display:none">
-      <div><h1 id="h-name">—</h1><small id="h-id"></small></div>
-    </div>
-    <button class="btn-grey" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Déconnexion</button>
-  </div>
+  <aside id="side">
+    <div class="brand"><img id="h-logo" alt="" style="display:none"><div><h1 id="h-name">—</h1><small id="h-id"></small></div></div>
+    <div class="grp">Principal</div>
+    <button class="tab" data-s="dash" onclick="go('dash')"><i class="fas fa-gauge"></i>Tableau de bord</button>
 
-  <div id="pw-warn" class="warn" style="display:none"><i class="fas fa-triangle-exclamation" style="color:var(--gold)"></i>
-    Vous utilisez encore le mot de passe par défaut. Changez-le dans l'onglet <b>Mon profil</b>.</div>
+    <div class="grp">Abonnements</div>
+    <button class="tab" data-s="quick" onclick="go('quick')"><i class="fas fa-bolt"></i>Création rapide</button>
 
-  <div class="tabs">
-    <button class="tab active" onclick="showTab('clients',this)"><i class="fas fa-users"></i> MES CLIENTS</button>
-    <button class="tab" onclick="showTab('tarifs',this)"><i class="fas fa-tags"></i> MES ABONNEMENTS</button>
-    <button class="tab" id="tab-xtream" onclick="showTab('xtream',this);xsLoadList()"><i class="fas fa-satellite-dish"></i> XTREAM / M3U</button>
-    <button class="tab" onclick="showTab('profil',this)"><i class="fas fa-id-card"></i> MON PROFIL</button>
-  </div>
+    <button class="tab" data-s="clients" onclick="go('clients')"><i class="fas fa-tv"></i>Gérer les M3U</button>
 
-  <!-- ── CLIENTS ── -->
-  <div id="sec-clients" class="section active">
-    <div class="stats">
-      <div class="stat"><b id="s-total">—</b><span>Clients</span></div>
-      <div class="stat"><b id="s-actifs" style="color:var(--green)">—</b><span>Actifs</span></div>
-      <div class="stat"><b id="s-exp" style="color:var(--red)">—</b><span>Expirés</span></div>
-      <div class="stat"><b id="s-blk" style="color:orange">—</b><span>Bloqués</span></div>
-    </div>
+    <button class="tab" data-s="trials" onclick="go('trials')"><i class="fas fa-hourglass-half"></i>M3U d'essai</button>
 
-    <div class="box">
-      <h3><i class="fas fa-user-plus"></i> Nouveau client</h3>
+    <button class="tab" data-s="tarifs" onclick="go('tarifs')"><i class="fas fa-tags"></i>Mes offres</button>
+
+    <div class="grp">Compte</div>
+    <button class="tab" data-s="profil" onclick="go('profil')"><i class="fas fa-gear"></i>Paramètres</button>
+
+    <button class="tab" onclick="logout()"><i class="fas fa-right-from-bracket"></i>Déconnexion</button>
+  </aside>
+  <div id="shade" onclick="$('app').classList.remove('menu')"></div>
+  <div id="main">
+    <div id="top"><button id="burger" class="btn-grey" onclick="$('app').classList.toggle('menu')"><i class="fas fa-bars"></i></button>
+      <h2 id="title">Tableau de bord</h2><span class="count"><i class="fas fa-users"></i> <span id="c-actifs">0</span> actifs</span></div>
+    <div id="pw-warn" class="warn" style="display:none">Vous utilisez encore le mot de passe par défaut. Changez-le dans <b>Paramètres</b>.</div>
+
+    <div id="xs-result" class="res">
+      <div>Client <b id="xs-who"></b></div>
+      <div>Lien M3U court (à taper sur la TV) :</div><div class="big" id="xs-short"></div>
+      <div>Ou connexion Xtream — Serveur <code id="xs-server"></code> Utilisateur <code id="xs-user"></code> Mot de passe <code id="xs-pass"></code></div>
       <div class="row">
-        <select id="c-offre" onchange="applyOffer()" style="min-width:210px"><option value="">Offre personnalisée</option></select>
-        <input id="c-key" type="text" placeholder="ID (vide = auto)" style="width:160px;text-transform:uppercase">
-        <input id="c-days" type="number" min="1" value="30" style="width:90px" title="Jours">
-        <label style="font-size:12px;color:#aaa"><input type="checkbox" id="c-vie" style="margin-right:4px">À vie</label>
-        <input id="c-screens" type="number" min="1" value="1" style="width:80px" title="Écrans">
-        <input id="c-msg" type="text" placeholder="Message perso (opt.)" style="width:190px">
-        <button onclick="addClient()"><i class="fas fa-plus"></i> CRÉER</button>
+        <button class="btn-green" onclick="xsWhatsApp($('xs-user').textContent,$('xs-pass').textContent)"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        <button onclick="xsClip(xsMessage($('xs-user').textContent,$('xs-pass').textContent),'📋 Message copié')"><i class="fas fa-copy"></i> Copier tout</button>
+        <button class="btn-grey" onclick="$('xs-result').style.display='none'">Fermer</button>
       </div>
-      <div class="hint">Le client se connecte dans votre appli avec cet ID. Jours / écrans se remplissent seuls si vous choisissez une de vos offres.</div>
     </div>
 
-    <div class="row" style="margin-bottom:12px">
-      <input id="q" type="text" placeholder="🔍 Rechercher un ID ou un message…" oninput="renderClients()" style="min-width:240px">
-      <select id="flt" onchange="renderClients()">
-        <option value="">Tous</option><option value="ok">Actifs</option><option value="exp">Expirés</option><option value="blk">Bloqués</option>
-      </select>
-      <button class="btn-grey" onclick="loadClients()"><i class="fas fa-rotate"></i> Actualiser</button>
+    <div id="sec-dash" class="section active">
+      <div class="stats">
+        <div class="stat"><b id="s-total">—</b><span>Clients</span></div>
+        <div class="stat"><b id="s-actifs" style="color:var(--green)">—</b><span>Actifs</span></div>
+        <div class="stat"><b id="s-exp" style="color:var(--red)">—</b><span>Expirés</span></div>
+        <div class="stat"><b id="s-blk" style="color:orange">—</b><span>Bloqués</span></div>
+        <div class="stat"><b id="s-trial">—</b><span>Essais actifs</span></div>
+      </div>
+      <div class="box"><h3>Expirent dans les 7 jours</h3><div id="soon" class="hint" style="margin:0">Chargement…</div></div>
     </div>
-    <div style="overflow-x:auto">
-      <table><thead><tr><th>ID</th><th>État</th><th>Reste</th><th>Écrans</th><th>Appareils</th><th>Message</th><th>Xtream / M3U</th><th>Actions</th></tr></thead>
-      <tbody id="clients-body"><tr><td colspan="8" style="text-align:center;color:#666;padding:24px">Chargement…</td></tr></tbody></table>
-    </div>
-  </div>
 
-  <!-- ── TARIFS ── -->
+    <div id="sec-quick" class="section">
+      <div class="box"><h3><i class="fas fa-bolt"></i> Nouvel abonnement (ID appli + M3U + Xtream)</h3>
+        <div class="grid2">
+          <div><label class="l">Offre</label><select id="c-offre" onchange="applyOffer()"><option value="">Offre personnalisée</option></select></div>
+          <div><label class="l">Nom ou note du client</label><input id="c-msg" type="text"></div>
+          <div><label class="l">Durée (jours)</label><input id="c-days" type="number" min="1" value="30"></div>
+          <div><label class="l">Écrans</label><input id="c-screens" type="number" min="1" value="1"></div>
+          <div><label class="l">ID appli (vide = automatique)</label><input id="c-key" type="text" style="text-transform:uppercase"></div>
+          <div style="display:flex;align-items:flex-end"><label><input type="checkbox" id="c-vie"> À vie</label></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button id="b-new" onclick="addClient(false)"><i class="fas fa-plus"></i> CRÉER</button>
+          <button id="b-trial" class="btn-grey" onclick="addClient(true)"><i class="fas fa-hourglass-half"></i> ESSAI 1 JOUR</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-clients" class="section">
+      <div class="row" style="margin-bottom:12px">
+        <select id="by" onchange="resetPage()"><option value="user">Nom d'utilisateur</option><option value="cle">ID appli</option><option value="msg">Note</option></select>
+        <input id="q" type="text" placeholder="Rechercher…" oninput="resetPage()">
+        <select id="flt" onchange="resetPage()"><option value="">Tous les statuts</option><option value="ok">Actifs</option><option value="exp">Expirés</option><option value="blk">Bloqués</option></select>
+        <select id="per" onchange="resetPage()"><option>10</option><option>25</option><option>50</option><option>100</option></select>
+        <button class="btn-grey" onclick="loadClients()"><i class="fas fa-rotate"></i> Actualiser</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn-grey" onclick="bulk(true)"><i class="fas fa-ban"></i> Bloquer la sélection</button>
+        <button class="btn-grey" onclick="bulk(false)"><i class="fas fa-lock-open"></i> Débloquer la sélection</button>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="all" onclick="checkAll(this.checked)"></th><th></th><th>Statut</th><th>Nom d'utilisateur</th><th>Mot de passe</th><th>Expiration</th><th>Écrans</th><th>Appareils</th><th>ID appli</th><th>Note</th></tr></thead>
+      <tbody id="clients-body"><tr><td colspan="10">Chargement…</td></tr></tbody></table></div>
+      <div class="pager"><span id="info"></span><span class="row">
+        <button class="btn-grey" onclick="goPage(1)">Première</button><button class="btn-grey" onclick="goPage(PAGE-1)">Précédente</button>
+        <b id="pg">1</b><button class="btn-grey" onclick="goPage(PAGE+1)">Suivante</button><button class="btn-grey" onclick="goPage(1e9)">Dernière</button></span></div>
+    </div>
+
+    <!-- ── TARIFS ── -->
   <div id="sec-tarifs" class="section">
     <div class="row" style="margin-bottom:14px">
       <button onclick="openTarif()"><i class="fas fa-plus"></i> NOUVEAU TARIF</button>
@@ -192,38 +266,6 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
     <div id="tarifs-grid" class="cards"></div>
   </div>
 
-
-  <!-- ── XTREAM / M3U ── -->
-  <div id="sec-xtream" class="section">
-    <div class="box">
-      <h3><i class="fas fa-satellite-dish"></i> Identifiants Xtream + lien M3U pour un client</h3>
-      <div class="hint" style="margin:0 0 12px">Génère un identifiant, un mot de passe Xtream <b>et le lien M3U</b> pour l'un de vos clients. Il les saisit dans une appli IPTV (TiviMate, IPTV Smarters, GSE Smart IPTV…) avec l'adresse du serveur. La durée, le nombre d'écrans et le blocage de ce client s'appliquent automatiquement.</div>
-      <div class="row">
-        <input id="xs-cle" list="xs-clients" placeholder="ID du client (BOX-XXXXXX)" style="width:230px;text-transform:uppercase">
-        <datalist id="xs-clients"></datalist>
-        <button onclick="xsGenerate($('xs-cle').value)"><i class="fas fa-key"></i> GÉNÉRER / RÉGÉNÉRER</button>
-      </div>
-      <div class="hint">Régénérer remplace les anciens identifiants : l'ancien lien M3U cesse de fonctionner.</div>
-    </div>
-
-    <div id="xs-result" class="xs-res">
-      <div>Client : <b id="xs-who"></b></div>
-      <div>Serveur : <code id="xs-server"></code></div>
-      <div>Utilisateur : <code id="xs-user"></code></div>
-      <div>Mot de passe : <code id="xs-pass"></code></div>
-      <div style="word-break:break-all">Lien M3U : <code id="xs-m3u"></code></div>
-      <div class="row" style="margin-top:10px">
-        <button class="btn-green" onclick="xsWhatsApp($('xs-user').textContent,$('xs-pass').textContent)"><i class="fab fa-whatsapp"></i> Envoyer par WhatsApp</button>
-        <button onclick="xsClip(xsMessage($('xs-user').textContent,$('xs-pass').textContent),'📋 Message client copié')"><i class="fas fa-copy"></i> Copier tout</button>
-        <button class="btn-blue" onclick="xsClip(xsM3U($('xs-user').textContent,$('xs-pass').textContent),'📋 Lien M3U copié')"><i class="fas fa-link"></i> Copier le lien M3U</button>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3><i class="fas fa-list"></i> Mes clients avec accès Xtream</h3>
-      <div id="xs-list" class="hint" style="margin:0">Chargement…</div>
-    </div>
-  </div>
 
   <!-- ── PROFIL ── -->
   <div id="sec-profil" class="section">
@@ -268,7 +310,11 @@ td.ac .act{margin:0;min-height:44px;font-size:16px;width:100%}
       </div>
     </div>
   </div>
+
+  </div>
 </div>
+
+<div id="act-modal" class="modal" onclick="if(event.target===this)closeActs()"><div class="in"><h3 id="act-title" style="margin:0 0 10px"></h3><div id="act-list" class="actions"></div></div></div>
 
 <!-- ═════ MODAL TARIF ═════ -->
 <div id="tarif-modal" class="modal"><div class="in">
@@ -303,6 +349,7 @@ const DEFAULT_PASS = 'ADMIN1234';
 let R = null;        // fiche du revendeur connecté
 let RID = '';        // son identifiant
 let CLIENTS = [], TARIFS = [], LOGO_NEW = null;
+let PAGE = 1, MODE = 'all', SEL = new Set();
 
 // ═══════════ OUTILS ═══════════
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -372,7 +419,7 @@ async function login() {
 function logout() { try { sessionStorage.removeItem('rs_session'); } catch (e) {} location.reload(); }
 
 function enter() {
-  $('login').style.display = 'none'; $('app').style.display = 'block';
+  $('login').style.display = 'none'; $('app').classList.add('on'); go('dash');
   paintHeader(); fillProfile(); loadTarifs().then(fillOffers); loadClients();
   $('pw-warn').style.display = (R.admin_password === DEFAULT_PASS) ? 'block' : 'none';
 }
@@ -380,9 +427,13 @@ function paintHeader() {
   $('h-name').textContent = R.name || RID; $('h-id').textContent = 'ID : ' + RID; document.title = (R.name || 'Revendeur') + ' — espace revendeur';
   const im = $('h-logo'); if (R.logo) { im.src = R.logo; im.style.display = 'block'; } else im.style.display = 'none';
 }
-function showTab(n, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); $('sec-' + n).classList.add('active');
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+const TITLES = { dash: 'Tableau de bord', quick: 'Création rapide', clients: 'Gérer les M3U', trials: "M3U d'essai", tarifs: 'Mes offres', profil: 'Paramètres' };
+function go(n) {
+  const sec = n === 'trials' ? 'clients' : n;
+  document.querySelectorAll('.section').forEach(x => x.classList.toggle('active', x.id === 'sec-' + sec));
+  document.querySelectorAll('#side .tab').forEach(b => b.classList.toggle('active', b.dataset.s === n));
+  $('title').textContent = TITLES[n]; $('app').classList.remove('menu');
+  if (sec === 'clients') { MODE = n === 'trials' ? 'trial' : 'all'; SEL.clear(); resetPage(); }
 }
 (async function resume() { // retour dans l'onglet : on recharge la fiche, sans redemander le mot de passe
   try {
@@ -405,57 +456,94 @@ async function loadClients() {
     renderClients();
   } catch (e) { toast('⚠️ Clients : ' + e.message, 'orange'); }
 }
+const isTrial = u => /^ESSAI/i.test(u.message || '');
+function resetPage() { PAGE = 1; renderClients(); }
+function goPage(n) { PAGE = n; renderClients(); }
+function expiry(u) {
+  if (u.duree === 'VIE') return 'À vie';
+  const d = daysLeft(u); if (d <= 0) return 'Expiré';
+  const e = new Date(); e.setDate(e.getDate() + d);
+  return e.toLocaleDateString('fr-FR') + ' (' + d + ' j)';
+}
+const kjs = k => JSON.stringify(k).replace(/"/g, '&quot;');
 function renderClients() {
-  const q = ($('q').value || '').trim().toLowerCase(), f = $('flt').value;
   const all = CLIENTS.map(u => Object.assign({ _s: state(u), _d: daysLeft(u) }, u));
+  const count = x => all.filter(u => u._s === x).length;
   $('s-total').textContent = all.length;
-  $('s-actifs').textContent = all.filter(u => u._s === 'ok').length;
-  $('s-exp').textContent = all.filter(u => u._s === 'exp').length;
-  $('s-blk').textContent = all.filter(u => u._s === 'blk').length;
-  const list = all.filter(u => (!f || u._s === f) && (!q || (u.cle || '').toLowerCase().includes(q) || (u.message || '').toLowerCase().includes(q)));
-  const body = $('clients-body');
-  if (!list.length) { body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#666;padding:26px">Aucun client</td></tr>'; return; }
-  body.innerHTML = list.slice(0, 600).map(u => {
-    const k = esc(u.cle), kj = JSON.stringify(u.cle).replace(/"/g, '&quot;');
+  $('s-actifs').textContent = $('c-actifs').textContent = count('ok');
+  $('s-exp').textContent = count('exp'); $('s-blk').textContent = count('blk');
+  $('s-trial').textContent = all.filter(u => u._s === 'ok' && isTrial(u)).length;
+  const soon = all.filter(u => u._s === 'ok' && u._d <= 7 && !isTrial(u)).sort((a, b) => a._d - b._d).slice(0, 20);
+  $('soon').innerHTML = soon.length ? soon.map(u => '<div class="xs-row"><span><b>' + esc(u.message || u.cle) + '</b> — ' + u._d + ' j</span><button class="act" onclick="extend(' + kjs(u.cle) + ')">Prolonger</button></div>').join('') : 'Aucun abonnement à renouveler.';
+
+  const q = ($('q').value || '').trim().toLowerCase(), f = $('flt').value, by = $('by').value;
+  const field = u => (by === 'user' ? u.xtream_user : by === 'cle' ? u.cle : u.message) || '';
+  const list = all.filter(u => (MODE !== 'trial' || isTrial(u)) && (!f || u._s === f) && (!q || field(u).toLowerCase().includes(q)));
+  const per = parseInt($('per').value, 10) || 10, pages = Math.max(1, Math.ceil(list.length / per));
+  PAGE = Math.min(Math.max(1, PAGE), pages);
+  const from = (PAGE - 1) * per, rows = list.slice(from, from + per);
+  $('pg').textContent = PAGE + ' / ' + pages;
+  $('info').textContent = 'Affichage de ' + (list.length ? from + 1 : 0) + '-' + (from + rows.length) + ' sur ' + list.length + ' entrées';
+  $('all').checked = rows.length > 0 && rows.every(u => SEL.has(u.cle));
+  $('clients-body').innerHTML = rows.length ? rows.map(u => {
+    const kj = kjs(u.cle);
     const pill = u._s === 'blk' ? '<span class="pill p-blk">Bloqué</span>' : u._s === 'exp' ? '<span class="pill p-exp">Expiré</span>' : '<span class="pill p-ok">Actif</span>';
-    const reste = u.duree === 'VIE' ? 'À vie' : u._d + ' j';
-    return '<tr><td data-label="ID" style="font-family:monospace;font-weight:700;color:var(--gold)">' + k + '</td><td data-label="État">' + pill + '</td><td data-label="Reste">' + reste + '</td>' +
-      '<td data-label="Écrans">' + esc(u.max_ecrans) + '</td><td data-label="Appareils">' + nbDev(u) + '</td><td data-label="Message" style="color:#999;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(u.message) + '</td>' +
-      xsCell(u, kj) +
-      '<td class="ac" style="white-space:nowrap">' +
-      '<button class="act btn-green" title="Envoyer l\'accès par WhatsApp" onclick="shareClient(' + kj + ')"><i class="fab fa-whatsapp"></i></button>' +
-      '<button class="act" style="background:#28a745" title="Prolonger" onclick="extend(' + kj + ')"><i class="fas fa-calendar-plus"></i></button>' +
-      '<button class="act btn-blue" title="Modifier" onclick="editClient(' + kj + ')"><i class="fas fa-pen"></i></button>' +
-      '<button class="act" title="Réinitialiser les appareils" onclick="resetDevices(' + kj + ')"><i class="fas fa-mobile-alt"></i></button>' +
-      (u._s === 'blk' ? '<button class="act" style="background:#2ecc71;color:#111" title="Débloquer" onclick="unblock(' + kj + ')"><i class="fas fa-lock-open"></i></button>'
-                      : '<button class="act" style="background:#e67e22" title="Bloquer" onclick="block(' + kj + ')"><i class="fas fa-ban"></i></button>') +
-      '<button class="act btn-red" title="Supprimer" onclick="delClient(' + kj + ')"><i class="fas fa-trash"></i></button></td></tr>';
-  }).join('') + (list.length > 600 ? '<tr><td colspan="8" style="text-align:center;color:#777;padding:12px">' + (list.length - 600) + ' autres — utilisez la recherche</td></tr>' : '');
+    return '<tr><td><input type="checkbox" class="pick" ' + (SEL.has(u.cle) ? 'checked ' : '') + 'onclick="pick(' + kj + ',this.checked)"></td>' +
+      '<td><button class="gear" title="Actions" onclick="openActs(' + kj + ')"><i class="fas fa-gear"></i></button></td><td>' + pill + '</td>' +
+      '<td>' + (u.xtream_user ? '<code>' + esc(u.xtream_user) + '</code>' : '<button class="act" onclick="xsGenerate(' + kj + ')">Générer</button>') + '</td>' +
+      '<td>' + (u.xtream_pass ? '<code>' + esc(u.xtream_pass) + '</code>' : '—') + '</td>' +
+      '<td>' + esc(expiry(u)) + '</td><td>' + esc(u.max_ecrans) + '</td><td>' + nbDev(u) + '</td><td>' + esc(u.cle) + '</td><td>' + esc(u.message) + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" style="text-align:center;padding:24px">Aucun client</td></tr>';
 }
-function xsCell(u, kj) {
-  const has = !!(u.xtream_user && u.xtream_pass);
-  const gen = '<button class="act" style="background:#8e44ad" title="' + (has ? 'Régénérer les identifiants (les anciens cessent de fonctionner)' : 'Générer les identifiants Xtream + lien M3U') + '" onclick="xsGenerate(' + kj + ',\'inline\')"><i class="fas ' + (has ? 'fa-rotate' : 'fa-key') + '"></i></button>';
-  if (!has) return '<td data-label="Xtream / M3U"><div class="xs-cell">' + gen + '<span style="color:#666;font-size:11px">—</span></div></td>';
-  return '<td data-label="Xtream / M3U"><div class="xs-cell">' + gen +
-    '<span class="xs-cred"><code>' + esc(u.xtream_user) + '</code> / <code>' + esc(u.xtream_pass) + '</code></span>' +
-    '<button class="act btn-blue" title="Copier le lien M3U" onclick="xsCli(' + kj + ',\'m3u\')"><i class="fas fa-link"></i></button>' +
-    '<button class="act" title="Copier le message client (serveur, identifiants, M3U)" onclick="xsCli(' + kj + ',\'copy\')"><i class="fas fa-copy"></i></button>' +
-    '<button class="act btn-green" title="Envoyer par WhatsApp" onclick="xsCli(' + kj + ',\'wa\')"><i class="fab fa-whatsapp"></i></button></div></td>';
+function pick(k, on) { on ? SEL.add(k) : SEL.delete(k); }
+function checkAll(on) { document.querySelectorAll('.pick').forEach(c => { if (c.checked !== on) c.click(); }); }
+async function bulk(blocked) {
+  const keys = [...SEL];
+  if (!keys.length) { toast('Cochez au moins un client', 'orange'); return; }
+  if (!confirm((blocked ? 'Bloquer ' : 'Débloquer ') + keys.length + ' client(s) ?')) return;
+  let ko = 0;
+  for (const k of keys) {
+    try { await sb('PATCH', 'utilisateurs?' + mine(k), { bloque: blocked, raison_blocage: blocked ? 'Abonnement à renouveler — contactez votre revendeur.' : null, blocage_afficher_paiement: false }); }
+    catch (e) { ko++; }
+  }
+  SEL.clear(); toast(ko ? '⚠️ ' + ko + ' échec(s)' : '✅ Terminé', ko ? 'orange' : 'var(--green)'); loadClients();
 }
-function xsCli(cle, what) {
-  const r = CLIENTS.find(c => c.cle === cle); if (!r || !r.xtream_user) return;
-  if (what === 'wa') return xsWhatsApp(r.xtream_user, r.xtream_pass);
-  if (what === 'copy') return xsClip(xsMessage(r.xtream_user, r.xtream_pass), '📋 Message client copié');
-  return xsClip(xsM3U(r.xtream_user, r.xtream_pass), '📋 Lien M3U copié');
+function closeActs() { $('act-modal').classList.remove('open'); }
+function openActs(k) {
+  const u = CLIENTS.find(x => x.cle === k); if (!u) return;
+  const has = !!(u.xtream_user && u.xtream_pass), a = [];
+  if (has) {
+    a.push(['fa-link', 'Copier le lien court', () => xsClip(xsShort(u.xtream_user, u.xtream_pass), '📋 Lien court copié')]);
+    a.push(['fa-link', 'Copier le lien M3U long', () => xsClip(xsM3U(u.xtream_user, u.xtream_pass), '📋 Lien M3U copié')]);
+    a.push(['fa-eye', 'Afficher les accès en grand', () => xsShow(k, u.xtream_user, u.xtream_pass)]);
+    a.push(['fa-paper-plane', 'Envoyer M3U/Xtream par WhatsApp', () => xsWhatsApp(u.xtream_user, u.xtream_pass)]);
+  }
+  a.push(['fa-key', has ? 'Nouveaux identifiants M3U' : 'Générer M3U + Xtream', () => xsGenerate(k)]);
+  a.push(['fa-mobile-screen', "Envoyer l'ID appli par WhatsApp", () => shareClient(k)]);
+  a.push(['fa-calendar-plus', 'Prolonger', () => extend(k)]);
+  a.push(['fa-pen', 'Modifier', () => editClient(k)]);
+  a.push(['fa-rotate', 'Réinitialiser les appareils', () => resetDevices(k)]);
+  a.push(u.bloque ? ['fa-lock-open', 'Débloquer', () => unblock(k)] : ['fa-ban', 'Bloquer', () => block(k)]);
+  if (has) a.push(['fa-circle-xmark', "Révoquer l'accès M3U", () => xsRevoke(k)]);
+  a.push(['fa-trash', 'Supprimer le client', () => delClient(k)]);
+  $('act-title').textContent = u.message || u.cle;
+  $('act-list').replaceChildren(...a.map(([icon, label, fn]) => {
+    const b = document.createElement('button'); b.className = 'btn-grey';
+    b.innerHTML = '<i class="fas ' + icon + '"></i> ' + esc(label);
+    b.onclick = () => { closeActs(); fn(); }; return b;
+  }));
+  $('act-modal').classList.add('open');
 }
 function genKey() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = ''; for (let i = 0; i < 6; i++) r += c[Math.floor(Math.random() * c.length)]; return 'BOX-' + r; }
 
-async function addClient() {
+async function addClient(trial) {
   let key = $('c-key').value.trim().toUpperCase(), manual = !!key;
-  const vie = $('c-vie').checked, days = vie ? 'VIE' : String(parseInt($('c-days').value, 10));
-  const screens = parseInt($('c-screens').value, 10);
+  const vie = !trial && $('c-vie').checked, days = trial ? '1' : vie ? 'VIE' : String(parseInt($('c-days').value, 10));
+  const screens = trial ? 1 : parseInt($('c-screens').value, 10);
   if (!vie && !(parseInt(days, 10) > 0)) { toast('⚠️ Nombre de jours invalide', 'orange'); return; }
   if (!(screens > 0)) { toast('⚠️ Nombre d\'écrans invalide', 'orange'); return; }
+  const note = $('c-msg').value.trim(), msg = trial ? ('ESSAI ' + note).trim() : note;
+  $('b-new').disabled = $('b-trial').disabled = true;
   try {
     for (let i = 0; i < 6; i++) {            // l'ID doit être unique sur toute la plateforme
       if (!key) key = genKey();
@@ -464,12 +552,12 @@ async function addClient() {
       if (manual) { toast('⚠️ Cet ID existe déjà', 'orange'); return; }
       key = ''; if (i === 5) { toast('❌ Impossible de générer un ID libre', 'red'); return; }
     }
-    await sb('POST', 'utilisateurs', { cle: key, duree: days, appareils: '', date_activation: today(), max_ecrans: screens, message: $('c-msg').value.trim(), reseller_id: RID });
-    toast('✅ Client ' + key + ' créé', 'var(--green)');
+    await sb('POST', 'utilisateurs', { cle: key, duree: days, appareils: '', date_activation: today(), max_ecrans: screens, message: msg, reseller_id: RID });
     $('c-key').value = ''; $('c-msg').value = '';
     await loadClients();
-    if (confirm('Envoyer l\'accès à ' + key + ' par WhatsApp ?')) shareClient(key);
+    await xsGenerate(key, true);
   } catch (e) { toast('❌ ' + e.message, 'red'); }
+  finally { $('b-new').disabled = $('b-trial').disabled = false; }
 }
 function applyOffer() {
   const id = $('c-offre').value; if (!id) return; const t = TARIFS.find(x => String(x.id) === id); if (!t) return;
@@ -636,14 +724,15 @@ async function changePassword() {
 // ═══════════ XTREAM / M3U (identifiants pour MES clients) ═══════════
 // Serveur Xtream = Edge Function Supabase « xtream » derrière le proxy Cloudflare (même serveur que l'administrateur).
 const XTREAM_SERVER_URL = 'https://getbox.pages.dev/xtream';
-let XS_ROWS = [];
+const SHORT_BASE = 'https://getbox.pages.dev/m';   // nécessite functions/m/[[path]].js
 
 function xsM3U(u, p) { return XTREAM_SERVER_URL + '/get.php?username=' + enc(u) + '&password=' + enc(p) + '&type=m3u_plus&output=ts'; }
+function xsShort(u, p) { return SHORT_BASE + '/' + enc(u) + '/' + enc(p); }
 function xsMessage(u, p) {
   return '📺 Accès ' + (R.name || 'IPTV') +
-    '\n\nIdentifiants Xtream (TiviMate, IPTV Smarters…) :' +
+    '\n\nLien M3U court : ' + xsShort(u, p) +
+    '\n\nOu connexion Xtream :' +
     '\nServeur : ' + XTREAM_SERVER_URL + '\nUtilisateur : ' + u + '\nMot de passe : ' + p +
-    '\n\nLien M3U : ' + xsM3U(u, p) +
     (R.phone ? '\n\nSupport : +' + String(R.phone).replace(/\D/g, '') : '');
 }
 function xsClip(txt, msg) {
@@ -652,74 +741,41 @@ function xsClip(txt, msg) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb); else fb();
 }
 function xsWhatsApp(u, p) { window.open('https://wa.me/?text=' + enc(xsMessage(u, p)), '_blank'); }
-function xsToken(n) { // aléatoire cryptographique
-  const c = 'abcdefghijkmnpqrstuvwxyz23456789', a = new Uint32Array(n); crypto.getRandomValues(a);
-  return Array.from(a, v => c[v % c.length]).join('');
-}
-function xsExpiry(r) {
-  if (String(r.duree).toUpperCase() === 'VIE') return 'à vie';
-  const d = parseInt(r.duree, 10); if (!d) return '';
-  if (!r.date_activation) return 'démarre à la 1re utilisation';
-  const e = new Date(r.date_activation + 'T00:00:00Z'); e.setUTCDate(e.getUTCDate() + d);
-  return (Math.ceil((e - Date.now()) / 86400000) < 0 ? 'expiré le ' : 'expire le ') + e.toLocaleDateString('fr-FR');
+function xsDigits(n) { // chiffres aléatoires : faciles à taper à la télécommande
+  const a = new Uint32Array(n); crypto.getRandomValues(a);
+  return Array.from(a, v => v % 10).join('');
 }
 const xsNoCol = e => /xtream_user|xtream_pass|column|42703|PGRST204/i.test(String(e && e.message));
 const XS_SQL_HINT = 'Colonnes xtream_user / xtream_pass introuvables : demandez à l\'administrateur d\'exécuter le SQL Xtream dans Supabase.';
-
-async function xsGenerate(cle, fromRow) {
-  cle = String(cle || '').trim().toUpperCase();
-  if (!cle) { toast('⚠️ Indiquez l\'ID du client', 'orange'); return; }
+function xsShow(cle, u, p) {
+  $('xs-who').textContent = cle; $('xs-server').textContent = XTREAM_SERVER_URL.replace('https://', '');
+  $('xs-user').textContent = u; $('xs-pass').textContent = p; $('xs-short').textContent = xsShort(u, p).replace('https://', '');
+  $('xs-result').style.display = 'block'; $('xs-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+async function xsGenerate(cle, isNew) {
   try {
     // le client doit appartenir à CE revendeur
     const own = await sb('GET', 'utilisateurs?select=cle&' + mine(cle) + '&limit=1');
     if (!own || !own.length) { toast('❌ Client introuvable parmi vos clients', 'red'); return; }
     const prev = CLIENTS.find(c => c.cle === cle);
-    const hadCreds = !!(prev && prev.xtream_user);
-    if (fromRow === 'inline') { if (hadCreds && !confirm('Régénérer les identifiants Xtream de ' + cle + ' ?\nLes anciens identifiants et l\'ancien lien M3U cesseront de fonctionner.')) return; }
-    else if (fromRow && !confirm('Générer (ou régénérer) les identifiants Xtream de ' + cle + ' ?\nLes anciens identifiants éventuels cesseront de fonctionner.')) return;
+    if (!isNew && prev && prev.xtream_user && !confirm('Remplacer les identifiants de ' + cle + ' ?\nL\'ancien lien cessera de fonctionner.')) return;
     let u, p, ok = false;
-    for (let i = 0; i < 4 && !ok; i++) { // l'identifiant doit être unique : on retente en cas de collision
-      u = 'u' + xsToken(6); p = xsToken(10);
+    for (let i = 0; i < 6 && !ok; i++) {
+      u = xsDigits(6); p = xsDigits(6);
+      const used = await sb('GET', 'utilisateurs?select=cle&xtream_user=eq.' + u + '&limit=1');
+      if (used.length) continue;
       try { await sb('PATCH', 'utilisateurs?' + mine(cle), { xtream_user: u, xtream_pass: p }, { Prefer: 'return=minimal' }); ok = true; }
       catch (e) { if (!/23505|duplicate|unique/i.test(e.message)) throw e; }
     }
     if (!ok) { toast('❌ Impossible de générer un identifiant libre, réessayez', 'red'); return; }
-    if (fromRow === 'inline') { // génération directe depuis l'onglet clients : on met à jour la ligne et on copie le message prêt à envoyer
-      if (prev) { prev.xtream_user = u; prev.xtream_pass = p; }
-      renderClients();
-      xsClip(xsMessage(u, p), '✅ Identifiants générés pour ' + cle + ' — message client copié');
-      xsLoadList();
-      return;
-    }
-    if (fromRow) showTab('xtream', $('tab-xtream'));
-    $('xs-cle').value = cle; $('xs-who').textContent = cle; $('xs-server').textContent = XTREAM_SERVER_URL;
-    $('xs-user').textContent = u; $('xs-pass').textContent = p; $('xs-m3u').textContent = xsM3U(u, p);
-    $('xs-result').style.display = 'block'; $('xs-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    toast('✅ Identifiants Xtream générés pour ' + cle, 'var(--green)');
-    xsLoadList();
+    if (prev) { prev.xtream_user = u; prev.xtream_pass = p; }
+    renderClients(); xsShow(cle, u, p);
+    toast('✅ Accès créé pour ' + cle, 'var(--green)');
   } catch (e) { toast('❌ ' + (xsNoCol(e) ? XS_SQL_HINT : e.message), 'red'); }
 }
-async function xsLoadList() {
-  const el = $('xs-list');
-  $('xs-clients').innerHTML = CLIENTS.map(c => '<option value="' + esc(c.cle) + '">').join('');
-  try {
-    XS_ROWS = await sb('GET', 'utilisateurs?select=cle,xtream_user,xtream_pass,bloque,duree,date_activation&xtream_user=not.is.null&reseller_id=eq.' + enc(RID) + '&order=cle');
-    if (!XS_ROWS.length) { el.textContent = 'Aucun accès Xtream généré pour l\'instant.'; return; }
-    el.innerHTML = XS_ROWS.map((r, i) => '<div class="xs-row"><span><b style="color:var(--gold)">' + esc(r.cle) + '</b> — <code>' + esc(r.xtream_user) + '</code> / <code>' + esc(r.xtream_pass) + '</code> ' +
-      '<span style="color:#777;font-size:11px">' + esc(xsExpiry(r)) + '</span>' + (r.bloque ? ' <span class="pill p-blk">bloqué</span>' : '') + '</span>' +
-      '<span><button class="act btn-green" title="Envoyer par WhatsApp" onclick="xsRow(' + i + ',\'wa\')"><i class="fab fa-whatsapp"></i></button>' +
-      '<button class="act" title="Copier le message" onclick="xsRow(' + i + ',\'copy\')"><i class="fas fa-copy"></i></button>' +
-      '<button class="act btn-blue" title="Copier le lien M3U" onclick="xsRow(' + i + ',\'m3u\')"><i class="fas fa-link"></i></button>' +
-      '<button class="act btn-red" title="Révoquer l\'accès" onclick="xsRow(' + i + ',\'rev\')"><i class="fas fa-ban"></i></button></span></div>').join('');
-  } catch (e) { el.innerHTML = '<span style="color:orange">' + esc(xsNoCol(e) ? XS_SQL_HINT : e.message) + '</span>'; }
-}
-async function xsRow(i, what) {
-  const r = XS_ROWS[i]; if (!r) return;
-  if (what === 'wa') return xsWhatsApp(r.xtream_user, r.xtream_pass);
-  if (what === 'copy') return xsClip(xsMessage(r.xtream_user, r.xtream_pass), '📋 Message client copié');
-  if (what === 'm3u') return xsClip(xsM3U(r.xtream_user, r.xtream_pass), '📋 Lien M3U copié');
-  if (!confirm('Révoquer l\'accès Xtream de « ' + r.cle + ' » ?\nSon lien M3U cessera de fonctionner (son ID de l\'appli reste valable).')) return;
-  try { await sb('PATCH', 'utilisateurs?' + mine(r.cle), { xtream_user: null, xtream_pass: null }, { Prefer: 'return=minimal' }); toast('🗑 Accès révoqué', 'orange'); xsLoadList(); }
+async function xsRevoke(cle) {
+  if (!confirm('Révoquer l\'accès M3U de ' + cle + ' ?')) return;
+  try { await sb('PATCH', 'utilisateurs?' + mine(cle), { xtream_user: null, xtream_pass: null }, { Prefer: 'return=minimal' }); toast('🗑 Accès révoqué', 'orange'); loadClients(); }
   catch (e) { toast('❌ ' + e.message, 'red'); }
 }
 </script>
